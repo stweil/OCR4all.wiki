@@ -4,7 +4,7 @@ Welcome to the OCR4all wiki!
 
 OCR4all can be run with Docker on macOS. Then most of the instructions for Linux apply for macOS, too.
 But instead of Docker, the free and Open Source alternative podman also works fine.
-Only minor differences between Docker and podman habe to be taken into account.
+Only minor differences between Docker and podman have to be taken into account.
 podman uses a virtual machine which runs a small
 [Fedora CoreOS](https://getfedora.org/en/coreos?stream=testing)
 Linux image to execute Docker images.
@@ -39,7 +39,12 @@ For M1, the emulation which allows running x86_64 code must be installed inside 
 ```
 # Connect to the virtual machine.
 podman machine ssh --username root podman-machine-ocr4all
-# Install the QEMU usermode emulation inside of the virtual machine.
+```
+
+Install the QEMU usermode emulation inside of the virtual machine:
+
+```
+# Install required package.
 rpm-ostree install qemu-user-static
 # Leave the virtual machine.
 exit

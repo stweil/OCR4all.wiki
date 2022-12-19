@@ -32,6 +32,7 @@ Then create and start the virtual machine:
 # Create virtual machine with the required mounts.
 podman machine init -v $PWD/data:/var/ocr4all/data -v $PWD/models:/var/ocr4all/models/custom podman-machine-ocr4all
 podman machine start podman-machine-ocr4all
+podman system connection default podman-machine-ocr4all
 ```
 
 For M1, the emulation which allows running x86_64 code must be installed inside of the virtual machine:
@@ -61,6 +62,8 @@ Start OCR4all with podman:
 ```
 podman run -p 1476:8080 \         
     -u `id -u root`:`id -g $USER` \
+    -v $PWD/data:/var/ocr4all/data
+    -v $PWD/models:/var/ocr4all/models/custom \
     --name ocr4all \
     -it uniwuezpd/ocr4all
 ```

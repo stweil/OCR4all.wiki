@@ -47,8 +47,8 @@ Install the QEMU usermode emulation inside of the virtual machine:
 ```
 # Install required package.
 rpm-ostree install qemu-user-static
-# Leave the virtual machine.
-exit
+# Reboot the virtual machine.
+systemctl reboot
 ```
 
 ## Prepare OCR4all
